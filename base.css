@@ -1,0 +1,183 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: auto;
+  width: min(1120px, 92%);
+  color: var(--ink);
+  background: var(--bg);
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+header,
+footer,
+.row,
+nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header,
+footer {
+  padding: 24px 0;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+footer {
+  border: 0;
+  margin-top: 22px;
+  font-size: 13px;
+  opacity: 0.82;
+}
+strong {
+  font-size: 21px;
+  letter-spacing: -1px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 16px;
+}
+h1,
+h2 {
+  line-height: 1.03;
+  font-weight: 550;
+  letter-spacing: -0.063em;
+}
+h1 {
+  font-size: clamp(42px, 5.5vw, 78px);
+}
+h2 {
+  font-size: clamp(28px, 3vw, 46px);
+}
+small,
+label,
+.tag {
+  font-size: 13px;
+  font-weight: 550;
+}
+small {
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+button,
+input,
+textarea,
+select,
+.btn {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 12px 16px;
+  border-radius: 13px;
+  max-width: 100%;
+}
+button,
+.btn {
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.18s;
+}
+button:hover,
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: currentColor;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+a {
+  color: inherit;
+}
+.primary {
+  background: var(--accent);
+  color: var(--on);
+  border-color: transparent;
+}
+.panel,
+dialog {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: clamp(18px, 3vw, 38px);
+  min-width: 0;
+}
+dialog {
+  color: inherit;
+  width: min(540px, 94%);
+}
+dialog::backdrop {
+  background: #10182188;
+  backdrop-filter: blur(4px);
+}
+main {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 22px;
+}
+section,
+aside {
+  min-width: 0;
+}
+form label {
+  display: block;
+  margin-bottom: 14px;
+}
+label input,
+label select,
+label textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  font-size: 16px;
+}
+textarea {
+  resize: vertical;
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 22px 0;
+}
+[hidden] {
+  display: none !important;
+}
+button:focus-visible,
+input:focus,
+textarea:focus {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.spacer {
+  flex: 1;
+}
+output {
+  display: block;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  main {
+    grid-template-columns: 1fr;
+    margin-top: 20px;
+  }
+  header {
+    padding: 15px 0;
+  }
+  button {
+    padding: 11px 13px;
+  }
+  nav {
+    gap: 6px;
+  }
+  .panel {
+    border-radius: 20px;
+  }
+}

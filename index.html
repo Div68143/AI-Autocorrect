@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Quill · AI Autocorrect</title
+  ><link rel="stylesheet" href="base.css" />
+  <style>
+    body {
+      --bg: #f8f6ef;
+      --ink: #18352b;
+      --accent: #175744;
+      --on: white;
+      --paper: #fffefa;
+      --line: #d6dbce;
+    }
+    h1 {
+      font-family: Georgia, serif;
+      margin-top: 45px;
+    }
+    i {
+      color: #598667;
+    }
+    textarea {
+      border: 0;
+      width: 100%;
+      font: 22px/1.65 Georgia;
+      min-height: 330px;
+      padding: 10px 2px;
+    }
+    aside.panel {
+      background: #e4efdb;
+    }
+    article {
+      background: var(--paper);
+      border-radius: 16px;
+      padding: 15px;
+      margin: 12px 0;
+      overflow-wrap: anywhere;
+    }
+    article button {
+      padding: 7px 10px;
+      margin: 4px;
+    }
+    #issues {
+      max-height: 480px;
+      overflow: auto;
+    }
+    del {
+      color: #9c4131;
+    }
+    #status {
+      font-size: 14px;
+    }
+    #issues p {
+      margin-top: 24px;
+    }
+    button:disabled {
+      transform: none;
+    }
+  </style>
+  <header>
+    <strong>✒ Quill</strong><small>English / Spelling studio</small>
+  </header>
+  <h1>Write freely. <i>Polish later.</i></h1>
+  <main>
+    <section class="panel">
+      <div class="row">
+        <button id="sample">Try example</button
+        ><button id="undo" disabled>↶ Undo</button><span class="spacer"></span
+        ><button id="copy">Copy text</button>
+      </div>
+      <hr />
+      <textarea
+        aria-label="Text to check"
+        placeholder="Type or paste your writing here…"
+        maxlength="12000"
+        spellcheck="false"
+      ></textarea>
+      <hr />
+      <div class="row">
+        <span id="stats"></span><span class="spacer"></span
+        ><label class="row"
+          ><input id="auto" type="checkbox" />Fix familiar typos as I
+          type</label
+        >
+      </div>
+    </section>
+    <aside class="panel">
+      <div class="row">
+        <strong>Suggestions</strong><span class="spacer"></span
+        ><button id="apply" class="primary" disabled>Apply all</button>
+      </div>
+      <output id="status">Loading vocabulary…</output>
+      <div id="issues"></div>
+    </aside>
+  </main>
+  <footer>
+    Processed on this device · No text uploads
+    <button id="reset">Reset personal dictionary</button
+    ><a href="https://github.com/Div68143/AI-Autocorrect">Source ↗</a>
+  </footer>
+  <script src="app.js"></script>
+</html>
